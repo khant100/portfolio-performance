@@ -10,12 +10,7 @@ public class PortfolioRequest {
     private String currency;
     private String requestedBy;
 
-    // Constructors
-    public PortfolioRequest() {}
-    public PortfolioRequest(String portfolioId, String valuationDate,
-                            double beginMarketValue, double endMarketValue,
-                            double netCashFlow, double benchmarkReturnPct,
-                            String currency, String requestedBy) {
+    public PortfolioRequest(String portfolioId, String valuationDate, double beginMarketValue, double endMarketValue, double netCashFlow, double benchmarkReturnPct, String currency, String requestedBy) {
         this.portfolioId = portfolioId;
         this.valuationDate = valuationDate;
         this.beginMarketValue = beginMarketValue;

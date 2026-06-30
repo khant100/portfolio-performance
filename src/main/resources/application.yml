@@ -18,6 +18,17 @@ spring:
     console:
       enabled: true
       path: /h2-console
-
+  resilience4j:
+   retry:
+      instances:
+        performanceService:
+          maxAttempts: 3
+          waitDuration: 500ms
+   circuitbreaker:
+      instances:
+       performanceService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
 server:
   port: 8080

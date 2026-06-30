@@ -2,8 +2,8 @@ package com.example.performance.repository;
 
 import com.example.performance.entity.PortfolioRecord;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import java.util.Optional;
 
-@Repository
-public interface PortfolioRepository extends JpaRepository<PortfolioRecord, Long> {}
-
+public interface PortfolioRepository extends JpaRepository<PortfolioRecord, Long> {
+    Optional<PortfolioRecord> findByPortfolioIdAndValuationDate(String portfolioId, String valuationDate);
+}

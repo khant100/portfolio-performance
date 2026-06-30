@@ -19,3 +19,34 @@ A Spring Boot microservice that calculates daily portfolio returns and classifie
      "currency": "USD",
      "requestedBy": "advisor01"
    }
+
+### Production Readiness
+
+#### Idempotency
+- Duplicate detection based on `portfolioId + valuationDate`.
+- If a record exists → cached response returned with status `DUPLICATE_REQUEST`.
+- If not → calculation performed, persisted, and returned.
+- Clients can safely retry requests without risk of duplication.
+
+#### Resilience
+- Circuit breaker prevents cascading failures.
+- Retry mechanism handles transient DB/network errors.
+- Fallback returns `503 Service Unavailable` with warning.
+
+#### Observability
+- Health endpoint: `GET /api/performance/health`
+- Metrics: `GET /actuator/metrics`
+- Structured logging with SLF4J for every request lifecycle.
+
+#### Transaction Lifecycle
+1. **RECEIVED** → request logged
+2. **VALIDATED** → inputs checked
+3. **PROCESSED** → return calculated
+4. **STORED** → persisted in DB
+5. **RESPONDED** → result returned
+6. **FAILED** → fallback triggered
+
+#### How to Run
+```bash
+mvn clean install
+mvn spring-boot:run
