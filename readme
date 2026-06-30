@@ -1,0 +1,21 @@
+# Portfolio Performance API
+
+### Overview
+A Spring Boot microservice that calculates daily portfolio returns and classifies them as VALID, REVIEW_REQUIRED, or INVALID_INPUT.
+
+### How to Run
+1. Clone repository.
+2. Run `mvn spring-boot:run`.
+3. Access endpoint: `POST http://localhost:8080/api/performance/daily-return`
+4. Example request:
+   ```json
+   {
+     "portfolioId": "PF-1001",
+     "valuationDate": "2026-06-14",
+     "beginMarketValue": 1000000,
+     "endMarketValue": 1035000,
+     "netCashFlow": 10000,
+     "benchmarkReturnPct": 1.8,
+     "currency": "USD",
+     "requestedBy": "advisor01"
+   }

@@ -1,4 +1,4 @@
-package com.example.performace;
+package com.example.performance;
 
 import com.example.performance.model.PortfolioRequest;
 import com.example.performance.model.PortfolioResponse;
