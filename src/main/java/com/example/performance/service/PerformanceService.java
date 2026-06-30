@@ -1,5 +1,7 @@
 package com.example.performance.service;
 
+import com.example.performance.model.PortfolioRequest;
+import com.example.performance.model.PortfolioResponse;
 import org.springframework.stereotype.Service;
 
 @Service
