@@ -7,10 +7,12 @@ import io.github.resilience4j.retry.annotation.Retry;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/performance")
@@ -30,6 +32,7 @@ public class PerformanceController {
         log.info("Received request portfolioId={} valuationDate={}", req.getPortfolioId(), req.getValuationDate());
         PortfolioResponse res = service.calculate(req);
         log.info("Processed portfolioId={} valuationDate={} status={}", res.getPortfolioId(), res.getValuationDate(), res.getStatus());
+
         return ResponseEntity.ok(res);
     }
 
